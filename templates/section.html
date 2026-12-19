@@ -4,7 +4,7 @@
 
 {% block content %}
 <nav class="back-nav" aria-label="返回">
-  <a href="{{ get_url(path='/') }}">&larr; {{ config.title }}</a>
+  <a href="/">&larr; {{ config.title }}</a>
 </nav>
 
 <header class="article-header">
@@ -18,7 +18,7 @@
     {% if page.date %}
     <time class="post-date" datetime="{{ page.date }}">{{ page.date | date(format="%Y-%m-%d") }}</time>
     {% endif %}
-    <a class="post-link" href="{{ page.permalink }}">{{ page.title }}</a>
+    <a class="post-link" href="{{ page.path }}">{{ page.title }}</a>
   </li>
   {% endfor %}
 </ul>
@@ -29,7 +29,7 @@
   {% for sub_path in section.subsections %}
   {% set sub = get_section(path=sub_path) %}
   <li>
-    <a class="post-link" href="{{ sub.permalink }}">{{ sub.title | default(value=sub_path) }}</a>
+    <a class="post-link" href="{{ sub.path }}">{{ sub.title | default(value=sub_path) }}</a>
   </li>
   {% endfor %}
 </ul>

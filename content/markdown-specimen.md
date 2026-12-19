@@ -3,7 +3,7 @@ title = "排版与 Markdown 正文元素示例"
 date = 2026-12-20
 +++
 
-这是一篇用于预览基础排版效果的示例文章。正文采用 Source Han Serif (思源宋体 / `Noto Serif SC`) 衬线字体栈 (`--font-serif`)，配合适中的行宽 (`42rem`) 和行高 (`1.8`)，保证中英文混排清晰耐看。你可以在这里检查 **加粗**、*斜体*、行内代码如 `zola.toml`，以及外部链接 [Zola 官方文档](https://www.getzola.org/) 的下划线与对比度。
+这是一篇用于预览基础排版效果的示例文章。正文采用寒蝉锦书宋 (`ChillJinshuSong GB`, Regular `400` + Bold `700`)，通过 `unicode-range` 分片按需加载，配合适中的行宽 (`42rem`) 和行高 (`1.8`)，保证中英文混排清晰温润。你可以在这里检查 **加粗**、*斜体*、行内代码如 `zola.toml`，以及外部链接 [Zola 官方文档](https://www.getzola.org/) 的下划线与对比度。
 
 ## 标题与列表层级
 
@@ -49,7 +49,7 @@ zola build --base-url "https://example.com" --output-dir public
 | 元素 | 选择器 / 配置 | 作用 | 示例值 |
 | --- | --- | --- | --- |
 | 正文宽度 | `--measure` | 控制单行阅读长度 | `42rem` |
-| 正文字体 | `--font-serif` | 思源宋体衬线阅读质感 | `Source Han Serif SC` |
+| 正文字体 | `--font-serif` | 寒蝉锦书宋分片加载 (`400` + `700`) | `ChillJinshuSong GB` |
 | 字体行高 | `body` | 优化中英文混排呼吸感 | `1.8` |
 | 配色模式 | `prefers-color-scheme` | 自动跟随系统深浅色 | `light dark` |
 | 代码高亮 | `[markdown.highlighting]` | 输出双主题 CSS 类 | `github-light` / `github-dark` |
