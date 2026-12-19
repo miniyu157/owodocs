@@ -1,4 +1,4 @@
-base_url = "https://example.com"
+base_url = "https://docs.yumeka.im"
 title = "owodocs"
 default_language = "zh-CN"
 compile_sass = true
