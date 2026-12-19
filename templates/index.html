@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="sr-only">{{ config.title }}</h1>
+
+{% if section.pages %}
+<ul class="post-list">
+  {% for page in section.pages %}
+  <li>
+    {% if page.date %}
+    <time class="post-date" datetime="{{ page.date }}">{{ page.date | date(format="%Y-%m-%d") }}</time>
+    {% endif %}
+    <a class="post-link" href="{{ page.permalink }}">{{ page.title }}</a>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+
+{% if section.subsections %}
+<ul class="post-list section-list">
+  {% for sub_path in section.subsections %}
+  {% set sub = get_section(path=sub_path) %}
+  <li>
+    <a class="post-link" href="{{ sub.permalink }}">{{ sub.title | default(value=sub_path) }}</a>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

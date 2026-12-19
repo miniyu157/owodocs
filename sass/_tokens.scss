@@ -1,0 +1,30 @@
+:root {
+  color-scheme: light dark;
+
+  --font-serif: "Source Han Serif SC", "Source Han Serif CN", "Source Han Serif",
+    "Noto Serif CJK SC", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas,
+    "Liberation Mono", "Noto Sans Mono CJK SC", monospace;
+
+  --measure: 42rem;
+
+  --bg: #fcfcfa;
+  --bg-subtle: #f3f2ee;
+  --fg: #1c1c1a;
+  --fg-muted: #63625d;
+  --border: #e2e0d8;
+  --link: #1b4f9c;
+  --link-visited: #5b4682;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161615;
+    --bg-subtle: #1f1f1d;
+    --fg: #e2e1dc;
+    --fg-muted: #96948c;
+    --border: #2e2d29;
+    --link: #7ab0f0;
+    --link-visited: #b39ddb;
+  }
+}
