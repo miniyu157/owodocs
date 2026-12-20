@@ -1,3 +1,13 @@
+@font-face {
+  font-family: "monofur";
+  src: url("/fonts/monofur/monofur-regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 112%;
+  unicode-range: U+0020, U+002D-003A;
+}
+
 :root {
   color-scheme: light dark;
 
@@ -5,6 +15,7 @@
     "Noto Serif CJK SC", "Songti SC", "STSong", Georgia, serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas,
     "Liberation Mono", "Noto Sans Mono CJK SC", monospace;
+  --font-date: "monofur", var(--font-mono);
 
   --measure: 42rem;
 

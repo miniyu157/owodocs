@@ -33,7 +33,7 @@
   time {
     display: block;
     margin-top: 0.45rem;
-    font-family: var(--font-mono);
+    font-family: var(--font-date);
     font-size: 0.875rem;
     font-variant-numeric: tabular-nums;
     color: var(--fg-muted);
@@ -107,6 +107,7 @@
     code {
       background: none;
       padding: 0;
+      font-family: inherit;
       font-size: inherit;
       border-radius: 0;
       overflow-wrap: normal;
