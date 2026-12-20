@@ -80,6 +80,9 @@
 
   :not(pre) > code {
     font-family: var(--font-mono);
+    font-weight: var(--mono-weight);
+    font-variant-ligatures: contextual common-ligatures;
+    font-feature-settings: var(--mono-features);
     font-size: 0.875em;
     background: var(--bg-subtle);
     padding: 0.12em 0.35em;
@@ -95,6 +98,9 @@
     -webkit-overflow-scrolling: touch;
     max-width: 100%;
     font-family: var(--font-mono);
+    font-weight: var(--mono-weight);
+    font-variant-ligatures: contextual common-ligatures;
+    font-feature-settings: var(--mono-features);
     font-size: 0.875rem;
     line-height: 1.6;
     tab-size: 4;
@@ -102,6 +108,14 @@
 
     &.giallo {
       background-color: var(--bg-subtle) !important;
+
+      .z-l-5.z-d-3 {
+        font-family: var(--font-comment);
+      }
+
+      .z-l-6.z-d-4 {
+        font-family: var(--font-docstring);
+      }
     }
 
     code {
@@ -217,6 +231,8 @@
 
   kbd {
     font-family: var(--font-mono);
+    font-weight: var(--mono-weight);
+    font-feature-settings: var(--mono-features);
     font-size: 0.82em;
     padding: 0.1em 0.35em;
     border: 1px solid var(--border);

@@ -24,12 +24,58 @@ date = 2026-12-20
 
 > 好的排版应当让位于信息本身: 读者打开页面后应该直接读到内容，而不是先注意到外壳和装饰。
 
-代码块使用 Zola 内置的 Giallo 高亮，按 `prefers-color-scheme` 自动切换浅色与深色主题; 在窄屏设备上支持横向滚动，不撑破正文容器。
+代码块使用 Zola 内置的 Giallo 高亮，按 `prefers-color-scheme` 自动切换浅色与深色主题; 代码主体采用 `Monaspace Neon` (浅色 `350` / 深色 `300`，开启纹理修复、编码连字与无圆点 `0`)，普通注释使用手写体 `Monaspace Radon`，文档注释使用衬线体 `Monaspace Xenon`，中文缺字回退寒蝉锦书宋; 在窄屏设备上支持横向滚动，不撑破正文容器。
 
-123 你好
+```javascript
+// What if tentative ideas looked handwritten?
+
+/**
+ * What if docstrings looked authoritative?
+ */
+class Terminal_Dimensions {
+  constructor() {
+    this.width = process.stdout.columns;
+    this.height = process.stdout.rows;
+  }
+}
+
+let timing_start;
+const time_limit = 9999; // maximum time limit in milliseconds
+
+const timing_start_m_ = () => {
+  timing_start = new Date();
+};
+
+const timing_end_m_ = () => {
+  let timing_end = new Date();
+  let time_spent = timing_end - timing_start; // in ms
+
+  return time_spent;
+};
+
+// Optimized function to test the timing mechanism
+const some_function_w_ = () => {
+  for (let i = 0; i < 999999; i++) {
+    // Some operation
+  }
+};
+
+// Run function with timing
+let my_terminal = new Terminal_Dimensions();
+console.log(`Terminal dimensions: ${my_terminal.width} x ${my_terminal.height}`);
+
+timing_start_m_();
+some_function_w_();
+let execution_time = timing_end_m_();
+
+if (execution_time > time_limit) {
+  console.log(`Execution took too long! Time: ${execution_time} ms`);
+} else {
+  console.log(`Execution completed in: ${execution_time} ms`);
+}
+```
 
 ```toml
-# hhhh 123 坏坏坏
 base_url = "https://example.com"
 title = "owodocs"
 default_language = "zh-CN"
@@ -37,8 +83,12 @@ compile_sass = true
 
 [markdown.highlighting]
 style = "class"
-light_theme = "github-light"
-dark_theme = "github-dark"
+light_theme = "owodocs-light"
+dark_theme = "owodocs-dark"
+extra_themes = [
+  "syntaxes/owodocs-light.json",
+  "syntaxes/owodocs-dark.json",
+]
 ```
 
 ```bash
@@ -53,9 +103,11 @@ zola build --base-url "https://example.com" --output-dir public
 | --- | --- | --- | --- |
 | 正文宽度 | `--measure` | 控制单行阅读长度 | `42rem` |
 | 正文字体 | `--font-serif` | 寒蝉锦书宋分片加载 (`400` + `700`) | `ChillJinshuSong GB` |
+| 等宽字体 | `--font-mono` | Monaspace 混排 (浅色 `350` / 深色 `300`) | `Neon` / `Radon` / `Xenon` |
+| 日期字体 | `--font-date` | `monofur` 日期数字子集 | `monofur` |
 | 字体行高 | `body` | 优化中英文混排呼吸感 | `1.8` |
 | 配色模式 | `prefers-color-scheme` | 自动跟随系统深浅色 | `light dark` |
-| 代码高亮 | `[markdown.highlighting]` | 输出双主题 CSS 类 | `github-light` / `github-dark` |
+| 代码高亮 | `[markdown.highlighting]` | 输出双主题 CSS 类并区分文档注释 | `owodocs-light` / `owodocs-dark` |
 
 ---
 
