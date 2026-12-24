@@ -30,13 +30,15 @@
     text-wrap: balance;
   }
 
-  time {
-    display: block;
+  .article-meta {
     margin-top: 0.45rem;
     font-family: var(--font-date);
     font-size: 0.875rem;
-    font-variant-numeric: tabular-nums;
     color: var(--fg-muted);
+  }
+
+  time {
+    font-variant-numeric: tabular-nums;
   }
 }
 
@@ -83,7 +85,7 @@
     font-weight: var(--mono-weight);
     font-variant-ligatures: contextual common-ligatures;
     font-feature-settings: var(--mono-features);
-    font-size: 0.875em;
+    font-size: 0.83125em;
     background: var(--bg-subtle);
     padding: 0.12em 0.35em;
     border-radius: 3px;

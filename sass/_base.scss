@@ -15,11 +15,20 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-serif);
-  font-weight: 400;
+  font-weight: 500;
   font-size: 1rem;
   line-height: 1.8;
   font-kerning: normal;
   overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
 }
 
 main {
