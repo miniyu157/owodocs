@@ -1,9 +1,10 @@
 +++
 title = "排版与 Markdown 正文元素示例"
 date = 2026-12-20
+updated = 2026-12-25
 +++
 
-这是一篇用于预览基础排版效果的示例文章。正文采用寒蝉锦书宋 (`ChillJinshuSong GB`, Regular `400` + Bold `700`)，通过 `unicode-range` 分片按需加载，配合适中的行宽 (`42rem`) 和行高 (`1.8`)，保证中英文混排清晰温润。你可以在这里检查 **加粗**、*斜体*、行内代码如 `zola.toml`，以及外部链接 [Zola 官方文档](https://www.getzola.org/) 的下划线与对比度。
+这是一篇用于预览基础排版效果的示例文章。正文采用寒蝉锦书宋 (`ChillJinshuSong GB v2.0`，正文 `Medium 500`、加粗 `Bold 700`)，通过 `unicode-range` 分片按需加载，并对正文中拉丁字符使用本地子集 `latin-medium.woff2` 缩放至 `92%` (`14.72px`)，配合行宽 (`42rem`) 和行高 (`1.8`)，保证中英文混排清晰均衡。标题 (`h1`~`h6`) 使用 `HarmonyOS Sans SC Bold` (`700`)，页头日期数字采用 `monofur` (`115%`)，日期中文回退使用 `Xiaolai Mono` (`400`)。你可以在这里检查 **加粗**、*斜体*、行内代码如 `zola.toml` (`0.83125em`)，以及外部链接 [Zola 官方文档](https://www.getzola.org/) 的下划线与对比度。
 
 ## 标题与列表层级
 
@@ -76,7 +77,7 @@ if (execution_time > time_limit) {
 ```
 
 ```toml
-base_url = "https://example.com"
+base_url = "https://docs.yumeka.im"
 title = "owodocs"
 default_language = "zh-CN"
 compile_sass = true
@@ -92,7 +93,7 @@ extra_themes = [
 ```
 
 ```bash
-zola build --base-url "https://example.com" --output-dir public
+zola build --base-url "https://docs.yumeka.im" --output-dir public
 ```
 
 ## 表格
@@ -102,9 +103,12 @@ zola build --base-url "https://example.com" --output-dir public
 | 元素 | 选择器 / 配置 | 作用 | 示例值 |
 | --- | --- | --- | --- |
 | 正文宽度 | `--measure` | 控制单行阅读长度 | `42rem` |
-| 正文字体 | `--font-serif` | 寒蝉锦书宋分片加载 (`400` + `700`) | `ChillJinshuSong GB` |
+| 标题字体 | `--font-heading` | 鸿蒙黑体 Bold 分片加载 (`700`) | `HarmonyOS Sans SC` |
+| 正文字体 | `--font-serif` | 寒蝉锦书宋分片加载 (`500` + `700`) | `ChillJinshuSong GB` |
+| 正文英文 | `ChillJinshuSong Latin` | 本地拉丁子集缩放 (`size-adjust`) | `92%` (`14.72px`) |
 | 等宽字体 | `--font-mono` | Monaspace 混排 (浅色 `350` / 深色 `300`) | `Neon` / `Radon` / `Xenon` |
-| 日期字体 | `--font-date` | `monofur` 日期数字子集 | `monofur` |
+| 行内代码 | `:not(pre) > code` | 原 `0.875em` 字号的 `95%` | `0.83125em` |
+| 日期字体 | `--font-date` | 数字 `monofur` (`115%`) + 中文 `Xiaolai Mono` | `2026-12-20, 于 2026-12-25 最后一次修订` |
 | 字体行高 | `body` | 优化中英文混排呼吸感 | `1.8` |
 | 配色模式 | `prefers-color-scheme` | 自动跟随系统深浅色 | `light dark` |
 | 代码高亮 | `[markdown.highlighting]` | 输出双主题 CSS 类并区分文档注释 | `owodocs-light` / `owodocs-dark` |
