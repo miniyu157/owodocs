@@ -15,7 +15,7 @@
   font-weight: 400;
   font-display: swap;
   size-adjust: 115%;
-  unicode-range: U+0020, U+002D-003A;
+  unicode-range: U+0020, U+002D-003A, U+0065, U+0072, U+0076, U+00B7;
 }
 
 @font-face {
@@ -55,7 +55,7 @@
     "Liberation Mono", "Noto Sans Mono CJK SC", monospace;
   --font-comment: "Monaspace Radon", var(--font-mono);
   --font-docstring: "Monaspace Xenon", var(--font-mono);
-  --font-date: "monofur", "Xiaolai Mono", var(--font-mono);
+  --font-date: "monofur", var(--font-mono);
   --mono-weight: 350;
   --mono-features: "calt" 1, "liga" 1, "ss01" 1, "ss02" 1, "ss03" 1, "ss04" 1,
     "ss05" 1, "ss06" 1, "ss07" 1, "ss08" 1, "ss09" 1, "ss10" 1, "cv01" 1;

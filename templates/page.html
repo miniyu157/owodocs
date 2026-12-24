@@ -21,7 +21,7 @@
       <time datetime="{{ page.date }}">{{ page.date | date(format="%Y-%m-%d") }}</time>
       {%- endif -%}
       {%- if page.updated and (not page.date or (page.updated | date(format="%Y-%m-%d")) != (page.date | date(format="%Y-%m-%d"))) -%}
-      <span class="article-updated">{% if page.date %}, {% endif %}于 <time datetime="{{ page.updated }}">{{ page.updated | date(format="%Y-%m-%d") }}</time> 最后一次修订</span>
+      <span class="article-updated">{% if page.date %} · {% endif %}rev. <time datetime="{{ page.updated }}">{{ page.updated | date(format="%Y-%m-%d") }}</time></span>
       {%- endif %}
     </div>
     {% endif %}
