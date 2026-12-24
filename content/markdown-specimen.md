@@ -4,7 +4,7 @@ date = 2026-12-20
 updated = 2026-12-25
 +++
 
-这是一篇用于预览基础排版效果的示例文章。正文采用寒蝉锦书宋 (`ChillJinshuSong GB v2.0`，正文 `Medium 500`、加粗 `Bold 700`)，通过 `unicode-range` 分片按需加载，并对正文中拉丁字符使用本地子集 `latin-medium.woff2` 缩放至 `92%` (`14.72px`)，配合行宽 (`42rem`) 和行高 (`1.8`)，保证中英文混排清晰均衡。标题 (`h1`~`h6`) 使用 `HarmonyOS Sans SC Bold` (`700`)，页头日期数字采用 `monofur` (`115%`)，日期中文回退使用 `Xiaolai Mono` (`400`)。你可以在这里检查 **加粗**、*斜体*、行内代码如 `zola.toml` (`0.83125em`)，以及外部链接 [Zola 官方文档](https://www.getzola.org/) 的下划线与对比度。
+这是一篇用于预览基础排版效果的示例文章。正文采用寒蝉锦书宋 (`ChillJinshuSong GB v2.0`，正文 `Medium 500`、加粗 `Bold 700`)，通过 `unicode-range` 分片按需加载，并对正文中拉丁字符使用本地子集 `latin-medium.woff2` 缩放至 `92%` (`14.72px`)，配合行宽 (`42rem`) 和行高 (`1.8`)，保证中英文混排清晰均衡。标题 (`h1`~`h6`) 使用 `HarmonyOS Sans SC Bold` (`700`)，页头日期采用 `monofur` (`115%` 子集，仅含日期数字、`.`、`·` 与 `rev`)。你可以在这里检查 **加粗**、*斜体*、行内代码如 `zola.toml` (`0.83125em`)，以及外部链接 [Zola 官方文档](https://www.getzola.org/) 的下划线与对比度。
 
 ## 标题与列表层级
 
@@ -108,7 +108,7 @@ zola build --base-url "https://docs.yumeka.im" --output-dir public
 | 正文英文 | `ChillJinshuSong Latin` | 本地拉丁子集缩放 (`size-adjust`) | `92%` (`14.72px`) |
 | 等宽字体 | `--font-mono` | Monaspace 混排 (浅色 `350` / 深色 `300`) | `Neon` / `Radon` / `Xenon` |
 | 行内代码 | `:not(pre) > code` | 原 `0.875em` 字号的 `95%` | `0.83125em` |
-| 日期字体 | `--font-date` | 数字 `monofur` (`115%`) + 中文 `Xiaolai Mono` | `2026-12-20, 于 2026-12-25 最后一次修订` |
+| 日期字体 | `--font-date` | `monofur` (`115%` 子集，含 `e` `r` `v` `·`) | `2026-12-20 · rev. 2026-12-25` |
 | 字体行高 | `body` | 优化中英文混排呼吸感 | `1.8` |
 | 配色模式 | `prefers-color-scheme` | 自动跟随系统深浅色 | `light dark` |
 | 代码高亮 | `[markdown.highlighting]` | 输出双主题 CSS 类并区分文档注释 | `owodocs-light` / `owodocs-dark` |
